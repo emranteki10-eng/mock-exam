@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biiroo Barnoota Oromiyaa - Mooraa Qormaataa</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* Fuulota To'achuu */
+        .screen { display: none; }
+        .screen.active { display: block; }
+
+        /* Haala Saanduqaa */
+        .container {
+            max-width: 600px;
+            margin: 30px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        /* Mallattoo (Logo) */
+        .logo-section img {
+            max-width: 130px;
+            height: auto;
+            margin-bottom: 15px;
+        }
+
+        h2, h3, h4 { color: #212529; }
+
+        /* Unka Barruu (Form) */
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        
+        /* Saanduqa Dogoggoraa (Red Error Box) */
+        .error-banner {
+            color: #dc3545;
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            padding: 12px 15px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            font-size: 0.9em;
+            font-weight: bold;
+            display: none;
+            text-align: left;
+            line-height: 1.4;
+        }
+
+        /* Qabduu (Buttons) */
+        .btn {
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-primary { background-color: #0f6cbf; color: white; }
+        .btn-primary:hover { background-color: #0c5496; }
+        .btn-secondary { background-color: #e2e6ea; color: #333; border: 1px solid #dae0e5; }
+        .btn-secondary:hover { background-color: #d3d9df; }
+        .btn-clear { background-color: #f8f9fa; border: 1px solid #ccc; font-size: 0.85em; padding: 5px 10px; margin-top: 15px;}
+        
+        /* Kaardii Qormaataa */
+        .exam-card {
+            border: 1px solid #cce5ff;
+            background-color: #f8f9fa;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 6px;
+            text-align: left;
+        }
+
+        /* Dizaayinii Qormaataa (Moodle Style) */
+        .quiz-layout {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            max-width: 950px;
+            margin: 0 auto;
+        }
+        @media(max-width: 768px) {
+            .quiz-layout { flex-direction: column; }
+        }
+
+        .quiz-left {
+            flex: 0 0 200px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+        }
+        .info-card {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 15px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+        .info-card h4 { margin: 0 0 10px 0; font-size: 1.1em; color: #000; }
+        .info-card p { margin: 5px 0; color: #555; }
+        .status-text { font-weight: bold; margin-bottom: 15px !important; }
+        .flag-btn {
+            background: none;
+            border: none;
+            color: #0f6cbf;
+            cursor: pointer;
+            padding: 0;
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .flag-btn:hover { text-decoration: underline; }
+
+        .quiz-right {
+            flex: 1;
+            width: 100%;
+        }
+        .timer-box {
+            text-align: right;
+            margin-bottom: 10px;
+        }
+        .timer-badge {
+            display: inline-block;
+            border: 1px solid #ccc;
+            padding: 5px 10px;
+            background: #fff;
+            border-radius: 4px;
+            font-weight: bold;
+            color: #d9534f;
+        }
+        
+        .question-box {
+            background-color: #eef4f8;
+            border: 1px solid #d4e3eb;
+            padding: 25px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+        .question-text {
+            font-size: 1.1em;
+            margin-bottom: 20px;
+        }
+        .options-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .options-list li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+        .options-list input[type="radio"] {
+            margin-right: 10px;
+            cursor: pointer;
+        }
+        .options-list label {
+            cursor: pointer;
+            font-size: 1em;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        /* Tarree Gaaffiilee */
+        .quiz-nav-block {
+            background: #fff;
+            border: 1px solid #dee2e6;
+            padding: 15px;
+            border-radius: 4px;
+        }
+        .quiz-nav-block h4 { margin-top: 0; font-size: 1em; margin-bottom: 10px;}
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
+        }
+        .q-btn {
+            position: relative;
+            overflow: hidden;
+            padding: 8px 0;
+            font-size: 0.85em;
+            font-weight: bold;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background-color: #f4f4f4;
+            color: #333;
+            cursor: pointer;
+            text-align: center;
+        }
+        .q-btn:hover { border-color: #999; }
+        
+        .q-btn.marked::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 0; height: 0;
+            border-top: 16px solid #ff0000;
+            border-right: 16px solid transparent; 
+            z-index: 1;
+        }
+        .q-btn span { position: relative; z-index: 2; }
+        
+        .q-btn.answered { background-color: #d1e7dd; border-color: #badbcc; }
+        .q-btn.active { border: 2px solid #000; font-weight: bold; }
+
+        /* Gabatee Review */
+        .review-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            text-align: left;
+        }
+        .review-table th, .review-table td {
+            padding: 10px;
+            border: 1px solid #dee2e6;
+        }
+        .review-table th {
+            background-color: #f1f3f5;
+        }
+        .status-answered { color: #28a745; font-weight: bold; }
+        .status-missed { color: #dc3545; font-weight: bold; }
+
+        /* Fuula Milkaa'inaa */
+        .success-box {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 25px;
+            border-radius: 6px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- FUULA 1: Seensa (Login) -->
+<div id="login-screen" class="screen active container">
+    <div class="logo-section">
+        <img src="Boarding.jpg" alt="Logo M.B. Limmuu">
+    </div>
+    <h2 style="color: #0f6cbf; margin-top: 0;">Biiroo Barnoota Oromiyaa</h2>
+    <p style="color: #666; margin-bottom: 20px;">Poortaalii Qormaata Barattootaa</p>
+    
+    <!-- Saanduqa Dogoggoraa Diimaa -->
+    <div id="login-error" class="error-banner"></div>
+
+    <div class="form-group">
+        <label for="studentName">Maqaa Guutuu</label>
+        <input type="text" id="studentName" class="form-control" placeholder="Maqaa fi Maqaa-Abaa">
+    </div>
+    <div class="form-group">
+        <label for="admissionNum">Lakk. Galmee (Admission No)</label>
+        <input type="text" id="admissionNum" class="form-control" placeholder="Lakkoofsa qofa">
+    </div>
+    <button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="processLogin()">Seeni (Login)</button>
+</div>
+
+<!-- FUULA 2: Odeeffannoo Barataa fi Qormaata -->
+<div id="student-info-screen" class="screen container">
+    <div class="logo-section">
+        <img src="Boarding.jpg" alt="Logo M.B. Limmuu">
+    </div>
+    <h2>Gara Fuula Barataatti Baga Nagaan Dhuftan</h2>
+    <div style="text-align: left; background: #f8f9fa; padding: 15px; border-radius: 6px; border: 1px solid #eee;">
+        <p><strong>Maqaa:</strong> <span id="dash-name"></span></p>
+        <p><strong>Lakk. Galmee:</strong> <span id="dash-id"></span></p>
+        <p><strong>Mana Barumsaa:</strong> M.B. Bultii Addaa Limmuu</p>
+    </div>
+
+    <div class="exam-card">
+        <h3 style="margin-top: 0; color: #0f6cbf;">Qormaata Afaan Ingilizii Kutaa 8ffaa</h3>
+        <p style="margin: 5px 0;"><strong>Baay'ina Gaaffii:</strong> Gaaffiilee Filannoo 20</p>
+        <p style="margin: 5px 0;"><strong>Yeroo Keenname:</strong> Daqiiqaa 30</p>
+        <p style="margin: 5px 0; color: #28a745; font-weight: bold;">Haala Qormaataa: Qophaa'ee jira</p>
+        <button class="btn btn-primary" style="margin-top: 15px; width: 100%;" onclick="goToInstructions()">Qormaata Jalqabi</button>
+    </div>
+</div>
+
+<!-- FUULA 3: Qajeelfama Qormaataa -->
+<div id="instruction-screen" class="screen container" style="max-width: 650px; text-align: left;">
+    <h2 style="text-align: center; color: #0f6cbf;">Qajeelfama Qormaataa</h2>
+    <hr>
+    <ul>
+        <li><strong>Gosa Barnootaa:</strong> Qormaata Yaalii Afaan Ingilizii Kutaa 8ffaa</li>
+        <li><strong>Baay'ina Gaaffii Waliigala:</strong> Gaaffii 20</li>
+        <li><strong>Daangaa Yeroo:</strong> Daqiiqaa 30 (Akkuma qormaata jalqabdeen fuula jalqabaa irratti daqiiqaan lakkaa'uu eegala).</li>
+    </ul>
+    <p><strong>Akaataa Dalagaa Qormaataa:</strong></p>
+    <ul>
+        <li>Deebii keessan filadhaatii fuula itti aanutti darbuuf "Fuula itti aanu" kan jedhu tuqaa.</li>
+        <li>Gaaffii deebisanii ilaaluu barbaaddan Mallattoo (Flag) gochuudhaan darbaa.</li>
+        <li>Yeroon yoo xumurame ykn yoo xumurtan, qormaanni keessan ofumaan ergama.</li>
+    </ul>
+    <div style="text-align: center; margin-top: 30px;">
+        <button class="btn btn-primary" style="font-size: 1.1em; padding: 10px 30px;" onclick="startExam()">Qormaata Eegali</button>
+    </div>
+</div>
+
+<!-- FUULA 4: Kutaa Qormaataa -->
+<div id="quiz-screen" class="screen">
+    <div class="quiz-layout">
+        
+        <!-- Garee Odeeffannoo Bitaa -->
+        <div class="quiz-left">
+            <div class="info-card">
+                <h4 id="q-label">Gaaffii 1</h4>
+                <p class="status-text" id="q-status">Deebiin hin kennamne</p>
+                <p>Qabxii 1.00 irraa</p>
+                <button class="flag-btn" id="markBtn" onclick="toggleMark()">
+                    🚩 <span id="flag-text">Gaaffii Mallattoo godhi</span>
+                </button>
+            </div>
+
+            <div class="quiz-nav-block">
+                <h4>Illaalcha Tarree Gaaffiilee</h4>
+                <div class="status-grid" id="status-grid"></div>
+                <button class="btn btn-clear" style="width: 100%; border: none; text-decoration: underline;" onclick="goToReview()">Qormaata xumuri...</button>
+            </div>
+        </div>
+
+        <!-- Garee Gaaffii Mirgaa -->
+        <div class="quiz-right">
+            <div class="timer-box">
+                <div class="timer-badge" id="time-left">Yeroo hafe 30:00</div>
+            </div>
+
+            <div class="question-box">
+                <div class="question-text" id="question-text"></div>
+                <ul class="options-list" id="options-list"></ul>
+                <button class="btn btn-clear" onclick="clearChoice()">Filannoo koo haqi
+                </button>
+            </div>
+            
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()">Fuula duraa</button>
+                <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">Fuula itti aanu</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- FUULA HAARAA 5: Fuula Sakatta'iinsa Deebii (Review Screen) -->
+<div id="review-screen" class="screen container" style="max-width: 700px;">
+    <h2>Gabaasa Deebii Qormaataa</h2>
+    <p>Galchuu keessan dura haala deebii gaaffiilee keessani mirkaneeffadhaa.</p>
+    
+    <table class="review-table">
+        <thead>
+            <tr>
+                <th>Lakk. Gaaffii</th>
+                <th>Haala Deebii</th>
+            </tr>
+        </thead>
+        <tbody id="review-table-body">
+            <!-- JavaScript-iin guutama -->
+        </tbody>
+    </table>
+
+    <div style="display: flex; justify-content: space-between; margin-top: 25px;">
+        <button class="btn btn-secondary" onclick="returnToQuiz()">Gara Qormaataatti Deebi'i</button>
+        <button class="btn btn-primary" onclick="forceSubmit()">Hunda Galchi (Submit All)</button>
+    </div>
+</div>
+
+<!-- FUULA 6: Erga Qormaanni Milkaa'inaan Ergamee -->
+<div id="success-screen" class="screen container">
+    <div class="logo-section">
+        <img src="Boarding.jpg" alt="Logo M.B. Limmuu">
+    </div>
+    <div class="success-box">
+        <h2 style="margin-top: 0; color: #155724;">Qormaata keessan milkaa'inaan ergattaniitu.</h2>
+        <p>Galaatoomaa, <strong id="succ-name"></strong>!</p>
+        <p style="margin-bottom: 0;">Deebiin keessan sirriitti galmeeffamee jira.</p>
+    </div>
+    
+    <button class="btn btn-primary" style="margin-top: 25px; width: 100%;" onclick="goBackToHome()">Gara Fuula Jalqabaatti Deebi'i</button>
+</div>
+
+<script>
+    const quizData = [
+        { q: "1. Abebe: How do you do?<br>&nbsp;&nbsp;&nbsp;Kebede: ________", opts: { a: "I am fine.", b: "How are you?", c: "How do you do?", d: "I am doing well." }, ans: "c" },
+        { q: "2. Mount Ras Dashen is the ________ mountain in Ethiopia.", opts: { a: "high", b: "higher", c: "highly", d: "highest" }, ans: "d" },
+        { q: "3. Injera ________ from teff flour.", opts: { a: "makes", b: "is made", c: "making", d: "made" }, ans: "b" },
+        { q: "4. If it rains tomorrow, we ________ at home.", opts: { a: "stayed", b: "stays", c: "will stay", d: "staying" }, ans: "c" },
+        { q: "5. You are a grade 8 student, ________?", opts: { a: "are you", b: "aren't you", c: "do you", d: "don't you" }, ans: "b" },
+        { q: "6. I have been studying English ________ three years.", opts: { a: "since", b: "for", c: "from", d: "in" }, ans: "b" },
+        { q: "7. She ________ her homework before her mother arrived.", opts: { a: "finishes", b: "has finished", c: "had finished", d: "finish" }, ans: "c" },
+        { q: "8. Please take ________ your shoes before you enter the house.", opts: { a: "out", b: "off", c: "up", d: "away" }, ans: "b" },
+        { q: "9. My uncle is ________ honest man.", opts: { a: "a", b: "an", c: "the", d: "no article" }, ans: "b" },
+        { q: "10. This book is mine. That one is ________.", opts: { a: "your", b: "you", c: "yours", d: "yourself" }, ans: "c" },
+        { q: "11. 'Enormous' means ________.", opts: { a: "very small", b: "very big", c: "very happy", d: "very fast" }, ans: "b" },
+        { q: "12. The man ________ bag was stolen reported it to the police.", opts: { a: "who", b: "whom", c: "whose", d: "which" }, ans: "c" },
+        { q: "13. I usually get up ________ 6:00 AM.", opts: { a: "on", b: "in", c: "at", d: "by" }, ans: "c" },
+        { q: "14. We ________ to the National Museum last week.", opts: { a: "go", b: "went", c: "gone", d: "going" }, ans: "b" },
+        { q: "15. He studied very hard, ________ he failed the exam.", opts: { a: "so", b: "because", c: "but", d: "or" }, ans: "c" },
+        { q: "16. Choose the correctly spelled word:", opts: { a: "Beautiful", b: "Beautifull", c: "Beutiful", d: "Beutyful" }, ans: "a" },
+        { q: "17. The opposite of 'generous' is ________.", opts: { a: "kind", b: "polite", c: "selfish", d: "brave" }, ans: "c" },
+        { q: "18. We went to the ________ to buy some medicine.", opts: { a: "bakery", b: "pharmacy", c: "butcher", d: "library" }, ans: "b" },
+        { q: "19. Students ________ wear a uniform to school. It is a rule.", opts: { a: "must", b: "might", c: "could", d: "may" }, ans: "a" },
+        { q: "20. The teacher asked us to ________ attention.", opts: { a: "make", b: "give", c: "pay", d: "do" }, ans: "c" }
+    ];
+
+    let currentQuestionIndex = 0;
+    let userAnswers = new Array(quizData.length).fill(null);
+    let markedStatus = new Array(quizData.length).fill(false);
+    
+    let timeLeft = 30 * 60; 
+    let timerInterval;
+
+    let studentInfo = { name: "", id: "" };
+
+    function switchScreen(screenId) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(screenId).classList.add('active');
+    }
+
+    function processLogin() {
+        const nameInput = document.getElementById('studentName').value.trim();
+        const idInput = document.getElementById('admissionNum').value.trim();
+        const errorDiv = document.getElementById('login-error');
+        
+        errorDiv.style.display = 'none';
+        errorDiv.innerHTML = '';
+
+        const nameRegex = /^[A-Za-z]+ [A-Za-z]+$/; 
+        const idRegex = /^\d+$/;                    
+
+        let errors = [];
+
+        if (!nameRegex.test(nameInput)) {
+            errors.push("Dogoggora: Maqaan Guutuu Maqaa Bartaa fi Maqaa Abbaa qofa ta'uu fi gidduu isaatti bakka duwwaa tokko qabaachuu qaba.");
+        }
+
+        if (!idRegex.test(idInput)) {
+            errors.push("Dogoggora: Lakkoofsi Galmee (Admission No) lakkoofsa qofa ta'uu qaba.");
+        }
+
+        if (errors.length > 0) {
+            errorDiv.innerHTML = errors.map(err => `• ${err}`).join('<br>');
+            errorDiv.style.display = 'block';
+            return;
+        }
+
+        studentInfo.name = nameInput;
+        studentInfo.id = idInput;
+
+        document.getElementById('dash-name').innerText = studentInfo.name;
+        document.getElementById('dash-id').innerText = studentInfo.id;
+        
+        switchScreen('student-info-screen');
+    }
+
+    function goToInstructions() {
+        switchScreen('instruction-screen');
+    }
+
+    function startExam() {
+        switchScreen('quiz-screen');
+        renderQuestion();
+        
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            let m = Math.floor(timeLeft / 60);
+            let s = timeLeft % 60;
+            document.getElementById('time-left').innerText = `Yeroo hafe ${m}:${s < 10 ? '0' : ''}${s}`;
+            
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                forceSubmit();
+            }
+        }, 1000);
+    }
+
+    function saveCurrentAnswer() {
+        const selectedOption = document.querySelector('input[name="q_option"]:checked');
+        if (selectedOption) {
+            userAnswers[currentQuestionIndex] = selectedOption.value;
+        } else {
+            userAnswers[currentQuestionIndex] = null;
+        }
+    }
+
+    function renderQuestion() {
+        const qData = quizData[currentQuestionIndex];
+        
+        document.getElementById('q-label').innerText = `Gaaffii ${currentQuestionIndex + 1}`;
+        
+        const qStatusText = document.getElementById('q-status');
+        if (userAnswers[currentQuestionIndex] !== null) {
+            qStatusText.innerText = "Deebiin guutameera";
+            qStatusText.style.color = "#27ae60";
+        } else {
+            qStatusText.innerText = "Deebiin hin guutamne";
+            qStatusText.style.color = "#555";
+        }
+
+        const flagText = document.getElementById('flag-text');
+        if (markedStatus[currentQuestionIndex]) {
+            flagText.innerText = "Mallattoo haqi";
+            flagText.style.color = "#d9534f";
+        } else {
+            flagText.innerText = "Gaaffii mallattoo godhi";
+            flagText.style.color = "#0f6cbf";
+        }
+
+        document.getElementById('question-text').innerHTML = qData.q;
+        
+        let optionsHtml = '';
+        for (let letter in qData.opts) {
+            const isChecked = userAnswers[currentQuestionIndex] === letter ? 'checked' : '';
+            optionsHtml += `
+                <li>
+                    <label>
+                        <input type="radio" name="q_option" value="${letter}" ${isChecked}>
+                        ${letter.toLowerCase()}. ${qData.opts[letter]}
+                    </label>
+                </li>
+            `;
+        }
+        document.getElementById('options-list').innerHTML = optionsHtml;
+
+        document.getElementById('prevBtn').style.display = currentQuestionIndex === 0 ? 'none' : 'block';
+        
+        if (currentQuestionIndex === quizData.length - 1) {
+            document.getElementById('nextBtn').innerText = 'Qormaata xumuri ...';
+            document.getElementById('nextBtn').onclick = goToReview;
+        } else {
+            document.getElementById('nextBtn').innerText = 'Fuula itti aanu';
+            document.getElementById('nextBtn').onclick = nextQuestion;
+        }
+
+        renderStatusGrid();
+    }
+
+    function renderStatusGrid() {
+        let gridHtml = '';
+        for (let i = 0; i < quizData.length; i++) {
+            let classes = "q-btn";
+            
+            if (i === currentQuestionIndex) classes += " active";
+            if (userAnswers[i] !== null) classes += " answered";
+            if (markedStatus[i]) classes += " marked"; 
+            
+            gridHtml += `<button class="${classes}" onclick="jumpToQuestion(${i})"><span>${i + 1}</span></button>`;
+        }
+        document.getElementById("status-grid").innerHTML = gridHtml;
+    }
+
+    function clearChoice() {
+        const radios = document.querySelectorAll('input[name="q_option"]');
+        radios.forEach(radio => radio.checked = false);
+        userAnswers[currentQuestionIndex] = null;
+        renderQuestion();
+    }
+
+    function toggleMark() {
+        saveCurrentAnswer();
+        markedStatus[currentQuestionIndex] = !markedStatus[currentQuestionIndex];
+        renderQuestion();
+    }
+
+    function jumpToQuestion(index) {
+        saveCurrentAnswer();
+        currentQuestionIndex = index;
+        renderQuestion();
+    }
+
+    function nextQuestion() {
+        saveCurrentAnswer();
+        if (currentQuestionIndex < quizData.length - 1) {
+            currentQuestionIndex++;
+            renderQuestion();
+        }
+    }
+
+    function prevQuestion() {
+        saveCurrentAnswer();
+        if (currentQuestionIndex > 0) {
+            currentQuestionIndex--;
+            renderQuestion();
+        }
+    }
+
+    /* Fuula Review Banee Haala Deebii Hundaa Agarsiisa */
+    function goToReview() {
+        saveCurrentAnswer();
+        let tbodyHtml = '';
+
+        for (let i = 0; i < quizData.length; i++) {
+            let statusText = userAnswers[i] !== null 
+                ? '<span class="status-answered">Deebiin guutameera</span>' 
+                : '<span class="status-missed">Deebiin hin guutamne</span>';
+            
+            if (markedStatus[i]) {
+                statusText += ' 🚩 + Mallatteeffameera';
+            }
+
+            tbodyHtml += `
+                <tr>
+                    <td>Gaaffii ${i + 1}</td>
+                    <td>${statusText}</td>
+                </tr>
+            `;
+        }
+
+        document.getElementById('review-table-body').innerHTML = tbodyHtml;
+        switchScreen('review-screen');
+    }
+
+    function returnToQuiz() {
+        switchScreen('quiz-screen');
+    }
+
+    function forceSubmit() {
+        clearInterval(timerInterval);
+        saveCurrentAnswer();
+        switchScreen('success-screen');
+        document.getElementById('succ-name').innerText = studentInfo.name;
+    }
+
+    function goBackToHome() {
+        currentQuestionIndex = 0;
+        userAnswers = new Array(quizData.length).fill(null);
+        markedStatus = new Array(quizData.length).fill(false);
+        timeLeft = 30 * 60;
+        clearInterval(timerInterval);
+        
+        switchScreen('student-info-screen');
+    }
+</script>
+
+</body>
+</html>
